@@ -50,6 +50,20 @@ IG／Reels 介面會蓋住畫面上下與右側，所以另外規定**平台安�
   備援順序：`"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif`。
 - repo 內附三種字重：400（Regular）、700（Bold）、900（Black）。參考檔用的 600 會顯示為 Bold、800 會顯示為 Black；新畫面直接寫 400／700／900。
 
+### 可選字型：霞鶩文楷 TC（手寫楷書感）
+
+品牌的 `brand.md` 寫了「字型：霞鶩文楷 TC」時，標題、字幕、標籤都改用這套；沒寫就照上面用 Noto Sans TC。
+
+- 檔案：`fonts/LXGWWenKaiTC-Regular.ttf`（400）、`fonts/LXGWWenKaiTC-Medium.ttf`（500）。來源 https://github.com/lxgw/LxgwWenkaiTC ，SIL OFL 1.1（`fonts/OFL-LXGWWenKaiTC.txt`），可商用。
+- `@font-face`：
+  ```css
+  @font-face{font-family:"LXGW WenKai TC";src:url(fonts/LXGWWenKaiTC-Regular.ttf);font-weight:100 449}
+  @font-face{font-family:"LXGW WenKai TC";src:url(fonts/LXGWWenKaiTC-Medium.ttf);font-weight:450 900}
+  ```
+  兩段範圍把所有字重都對應到這兩個檔：表格裡寫 600／700／800 的地方都會顯示 Medium，不會被瀏覽器假加粗。
+- `font-family:"LXGW WenKai TC","Noto Sans TC",sans-serif`（缺字時退回 Noto Sans TC）。emoji 一樣用 `NotoColorEmoji.ttf`。
+- 楷書筆畫比黑體細，深底上的字幕建議加一點描邊或陰影：`-webkit-text-stroke:.06em var(--bg); paint-order:stroke fill`。
+
 | 角色 | 字級 | px（1080 寬） | 字重 | 行高／字距 | 參考檔元素 |
 |---|---|---|---|---|---|
 | 畫面標題 | 10cqw | 108 | 800 | 字距 .02em | `#ttl` |
@@ -148,7 +162,7 @@ IG／Reels 介面會蓋住畫面上下與右側，所以另外規定**平台安�
 ## 9. 檢查清單
 
 - [ ] 只用第 2 節的顏色
-- [ ] 字型是 Noto Sans TC（截圖確認不是方框或其他字型）
+- [ ] 字型是 Noto Sans TC，或品牌指定的霞鶩文楷 TC（截圖確認不是方框或其他字型）
 - [ ] 文字都在安全區內，最小字 ≥ 36px
 - [ ] 每個元素出現時間對齊口播關鍵字（誤差 ≤ 0.2 秒）
 - [ ] 一個畫面最多一處白色強調

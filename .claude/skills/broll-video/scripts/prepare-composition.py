@@ -5,7 +5,7 @@
   python3 prepare-composition.py projects/<影片名稱> [--html composition/index.html] [--mode composite|overlay|captions]
 
 會做的事：
-  1. 複製 fonts/（Noto Sans TC、Noto Color Emoji）→ composition/fonts/
+  1. 複製 fonts/（Noto Sans TC、Noto Color Emoji，以及有的話：霞鶩文楷 TC）→ composition/fonts/
   2. 複製 node_modules/gsap/dist/gsap.min.js → composition/vendor/（沒有就提示 npm install）
   3. 複製 inputs/ 的音檔與影片 → composition/（檔名不變）
   4. 依 storyboard/timing/transcript.srt 產生字幕，填進 HTML 的
@@ -38,6 +38,8 @@ DEFAULT_CTA = {
     "keyword": "測驗",
 }
 FONTS = ["NotoSansTC-Regular.otf", "NotoSansTC-Bold.otf", "NotoSansTC-Black.otf", "NotoColorEmoji.ttf"]
+# 可選字型：品牌 brand.md 指定「字型：霞鶩文楷 TC」時使用；fonts/ 裡有就複製
+OPTIONAL_FONTS = ["LXGWWenKaiTC-Regular.ttf", "LXGWWenKaiTC-Medium.ttf"]
 AUDIO_EXT = {".m4a", ".mp3", ".wav", ".aac"}
 VIDEO_EXT = {".mp4", ".mov", ".m4v"}
 KW_SCALE = 1.75
@@ -93,9 +95,11 @@ def main():
 
     # 1. 字型
     (comp / "fonts").mkdir(parents=True, exist_ok=True)
-    for f in FONTS:
+    for f in FONTS + OPTIONAL_FONTS:
         src = ROOT / "fonts" / f
         if not src.exists():
+            if f in OPTIONAL_FONTS:
+                continue
             sys.exit(f"缺字型 {src}，請執行 check-setup.sh")
         dst = comp / "fonts" / f
         if not dst.exists() or dst.stat().st_size != src.stat().st_size:

@@ -49,6 +49,11 @@ description: 用訪談的方式，幫不會寫程式的使用者建立自己的�
 
 確認文字顏色 `--ink` 在底色上看得清楚（亮度差夠大）；不確定就用 `#F4F1E8`。
 
+3. 字幕和標題要用哪一種字型？
+   - **思源黑體（Noto Sans TC）**：俐落、清楚，系統預設。適合知識、理財、健康。
+   - **霞鶩文楷 TC**：手寫楷書感，溫柔有溫度。適合身心靈、生活、療癒、親子。
+   選了霞鶩文楷，就在 `brand.md` 最上面加一行：`字型：霞鶩文楷 TC`（沒選就不用寫，預設是思源黑體）。
+
 ## 產業守則：照產業挑一份，再加上使用者自己說的
 
 讀 `references/industries.md`，把對應產業的整段複製到 `brands/<品牌>/compliance.md`，最上面加一行「產業：＿＿」。
@@ -63,7 +68,7 @@ description: 用訪談的方式，幫不會寫程式的使用者建立自己的�
 | 檔案 | 內容 | 範本 |
 |---|---|---|
 | `brands/<品牌>/voice.md` | 說話風格：我是誰、帳號、受眾、產品、語氣、口頭禪、立場、不碰的主題、可以用的證據、語速（還不知道就寫「待第一支影片後計算」） | `_example-sleep/voice.md` |
-| `brands/<品牌>/brand.md` | 配色（覆蓋 design-system 的 token）、這個品牌偏好的畫面（例：睡眠品牌多用夜晚、大腦圖解） | `_example-sleep/brand.md` |
+| `brands/<品牌>/brand.md` | 字型（選了霞鶩文楷才寫）、配色（覆蓋 design-system 的 token）、這個品牌偏好的畫面（例：睡眠品牌多用夜晚、大腦圖解） | `_example-sleep/brand.md` |
 | `brands/<品牌>/compliance.md` | 產業守則＋使用者自己說的禁區＋禁用詞（一行，用 `\|` 分隔，給 zh-beats.py 的 `--extra`） | `_example-sleep/compliance.md` |
 | `brands/<品牌>/cta.json` | `question`、`action`、`keyword` | `_example-sleep/cta.json` |
 
@@ -74,5 +79,5 @@ description: 用訪談的方式，幫不會寫程式的使用者建立自己的�
 
 ## 之後要改
 
-使用者說「改我的 CTA」「我換產品了」「我的語氣不對」→ 只問相關的題目，改對應的檔案，commit。
+使用者說「改我的 CTA」「我換產品了」「我的語氣不對」「換字型」→ 只問相關的題目，改對應的檔案，commit。
 第一支影片做完後，用 `zh-beats.py` 的算法（字數 ÷ 秒數）算出他的語速，寫回 voice.md。

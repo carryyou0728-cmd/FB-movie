@@ -31,7 +31,7 @@ projects/
   example-aspartame/     範例：一支完整的動畫影片專案
   <影片名稱>/            每支影片一個資料夾
 reference/               畫面風格範例
-fonts/                   思源黑體（Noto Sans TC，OFL 授權）
+fonts/                   思源黑體（Noto Sans TC）、霞鶩文楷 TC（可選），都是 OFL 授權
 setup.sh                 雲端環境的安裝腳本
 ```
 

@@ -123,7 +123,7 @@ npx hyperframes doctor
 2. 寫 `composition/index.html`（照 demo 範本）：
    - 根元素：`<div id="root" data-composition-id="main" data-start="0" data-duration="<長度>" data-width="1080" data-height="1920">`
    - **GSAP 不走 CDN**：`<script src="vendor/gsap.min.js">`。init 產生的 CDN 網址要換掉（公司或雲端網路常擋 CDN）。
-   - 字型：`@font-face` 指向 `fonts/NotoSansTC-*.otf` 與 `fonts/NotoColorEmoji.ttf`（emoji 也用內附字型，Mac／Windows 渲染結果才會一致）。
+   - 字型：`@font-face` 指向 `fonts/NotoSansTC-*.otf` 與 `fonts/NotoColorEmoji.ttf`（emoji 也用內附字型，Mac／Windows 渲染結果才會一致）。品牌 `brand.md` 寫了「字型：霞鶩文楷 TC」→ 改用 `fonts/LXGWWenKaiTC-*.ttf`，寫法見 design-system.md 第 3 節。
    - 每個畫面（或「同一畫面＋疊加的小物件」）是一個 `<section class="clip scene">`，帶 `data-start`、`data-duration`；秒數照分鏡表。
    - 音訊：`<audio data-start="0" data-duration="<長度>" src="<音檔檔名，URL 編碼>">`。
    - 動畫：一個 paused 的 GSAP timeline，`window.__timelines["main"] = tl`。元素出現時間取自 `timing/words.json`。
@@ -168,7 +168,7 @@ npx -y hyperframes@0.9.19 render --output ../output/<名稱>.mp4 --fps 30 --qual
    ```
    逐張看：
    - 字幕沒有超出畫面或兩行以上
-   - 中文字型是 Noto Sans TC（不是方框 □、不是明體／文泉驛）
+   - 中文字型是 Noto Sans TC，或品牌指定的霞鶩文楷 TC（不是方框 □、不是明體／文泉驛）
    - 物件在安全區內
 3. 同步檢查：對照 `timing/words.json`，抽 3～5 個關鍵字（數字、物件名稱），確認那一秒的截圖上該元素剛出現（誤差 ≤ 0.2 秒）。
 4. 渲染後用 `ffprobe` 確認：1080×1920、30fps、長度與音檔相差 < 0.1 秒、有音軌（模式 A）。

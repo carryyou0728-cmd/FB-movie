@@ -56,6 +56,8 @@ FONT_OK=0
 for w in NotoSansTC-Regular.otf NotoSansTC-Bold.otf NotoSansTC-Black.otf NotoColorEmoji.ttf; do [ -f "$ROOT/fonts/$w" ] && FONT_OK=$((FONT_OK+1)); done
 if [ "$FONT_OK" -eq 4 ]; then ok "Noto Sans TC＋Emoji" "fonts/ 內 4 個字型檔齊全"
 else bad "Noto Sans TC＋Emoji" "fonts/ 內缺字型檔（$FONT_OK/4）" "重新 git pull，或從 https://github.com/notofonts/noto-cjk 下載 Sans/SubsetOTF/TC 放進 fonts/"; fi
+if [ -f "$ROOT/fonts/LXGWWenKaiTC-Regular.ttf" ] && [ -f "$ROOT/fonts/LXGWWenKaiTC-Medium.ttf" ]; then ok "霞鶩文楷 TC（可選）" "fonts/ 內 2 個字型檔齊全"
+else warn "霞鶩文楷 TC（可選）" "fonts/ 內沒有（不影響：預設用 Noto Sans TC）"; fi
 if command -v fc-list >/dev/null 2>&1; then
   if fc-list | grep -qi "Noto Sans TC\|Noto Sans CJK TC"; then ok "系統字型" "已安裝 Noto Sans TC"
   else warn "系統字型" "系統沒裝 Noto Sans TC（不影響：畫面會用 fonts/ 內的檔案）"; fi
